@@ -340,11 +340,11 @@
                 <span class="font-bold text-xs text-amber-950 flex items-center gap-1">
                   <span class="w-2 h-2 rounded-full bg-amber-500"></span> واپڈا میٹر 1 (پہلے 15 دن)
                 </span>
-                <!-- کیمرہ بٹن (ایڈمن کے لیے) -->
+                <!-- کیمرہ / تصویر بٹن (ایڈمن کے لیے) -->
                 <button type="button" onclick="triggerCamera('m1BillPhoto')" class="admin-only owner-only text-[11px] bg-white hover:bg-amber-100 text-amber-900 px-2 py-0.5 rounded-lg border border-amber-300 font-bold flex items-center gap-1 shadow-2xs transition">
                   <i class="fa-solid fa-camera text-amber-600"></i> <span id="m1PhotoLabel">بل تصویر</span>
                 </button>
-                <input type="file" id="m1BillPhoto" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoCapture('m1BillPhoto', 'm1PhotoLabel', 'm1Preview')">
+                <input type="file" id="m1BillPhoto" accept="image/*" class="hidden" onchange="handlePhotoCapture('m1BillPhoto')">
               </div>
 
               <div>
@@ -356,21 +356,20 @@
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-[11px] font-bold text-slate-700 mb-0.5">کل یونٹس</label>
-                  <input type="number" id="m1Units" value="139" oninput="calculateAll()"
+                  <input type="number" id="m1Units" value="" placeholder="یونٹس..." oninput="onMonthlyInputChanged()"
                     class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs sm:text-sm font-bold focus:ring-1 focus:ring-amber-500 font-mono">
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-700 mb-0.5">کل بل (PKR)</label>
-                  <input type="number" id="m1Bill" value="3254" oninput="calculateAll()"
+                  <input type="number" id="m1Bill" value="" placeholder="رقم..." oninput="onMonthlyInputChanged()"
                     class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs sm:text-sm font-bold focus:ring-1 focus:ring-amber-500 font-mono">
                 </div>
               </div>
 
-              <!-- تصویر پریویو -->
+              <!-- تصویر پریویو (خودکار اپڈیٹ) -->
               <div id="m1Preview" class="pt-0.5">
-                <div class="flex items-center justify-between bg-white/90 p-1.5 rounded-lg border border-amber-300 text-[11px]">
-                  <span class="text-emerald-700 font-bold"><i class="fa-solid fa-circle-check text-xs"></i> بل فوٹو تصدیق</span>
-                  <button type="button" onclick="viewPhoto('m1BillPhoto')" class="text-amber-800 font-bold underline">دیکھیں</button>
+                <div class="flex items-center justify-between bg-white/70 p-1.5 rounded-lg border border-dashed border-slate-300 text-[11px] text-slate-400 font-bold">
+                  <span><i class="fa-regular fa-image ml-1"></i> تصویر اپلوڈ نہیں ہے</span>
                 </div>
               </div>
             </div>
@@ -381,11 +380,11 @@
                 <span class="font-bold text-xs text-amber-950 flex items-center gap-1">
                   <span class="w-2 h-2 rounded-full bg-amber-600"></span> واپڈا میٹر 2 (دوسرے 15 دن)
                 </span>
-                <!-- کیمرہ بٹن -->
+                <!-- کیمرہ / تصویر بٹن -->
                 <button type="button" onclick="triggerCamera('m2BillPhoto')" class="admin-only owner-only text-[11px] bg-white hover:bg-amber-100 text-amber-900 px-2 py-0.5 rounded-lg border border-amber-300 font-bold flex items-center gap-1 shadow-2xs transition">
                   <i class="fa-solid fa-camera text-amber-600"></i> <span id="m2PhotoLabel">بل تصویر</span>
                 </button>
-                <input type="file" id="m2BillPhoto" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoCapture('m2BillPhoto', 'm2PhotoLabel', 'm2Preview')">
+                <input type="file" id="m2BillPhoto" accept="image/*" class="hidden" onchange="handlePhotoCapture('m2BillPhoto')">
               </div>
 
               <div>
@@ -397,21 +396,20 @@
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-[11px] font-bold text-slate-700 mb-0.5">کل یونٹس</label>
-                  <input type="number" id="m2Units" value="140" oninput="calculateAll()"
+                  <input type="number" id="m2Units" value="" placeholder="یونٹس..." oninput="onMonthlyInputChanged()"
                     class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs sm:text-sm font-bold focus:ring-1 focus:ring-amber-500 font-mono">
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-700 mb-0.5">کل بل (PKR)</label>
-                  <input type="number" id="m2Bill" value="3286" oninput="calculateAll()"
+                  <input type="number" id="m2Bill" value="" placeholder="رقم..." oninput="onMonthlyInputChanged()"
                     class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs sm:text-sm font-bold focus:ring-1 focus:ring-amber-500 font-mono">
                 </div>
               </div>
 
-              <!-- تصویر پریویو -->
+              <!-- تصویر پریویو (خودکار اپڈیٹ) -->
               <div id="m2Preview" class="pt-0.5">
-                <div class="flex items-center justify-between bg-white/90 p-1.5 rounded-lg border border-amber-300 text-[11px]">
-                  <span class="text-emerald-700 font-bold"><i class="fa-solid fa-circle-check text-xs"></i> بل فوٹو تصدیق</span>
-                  <button type="button" onclick="viewPhoto('m2BillPhoto')" class="text-amber-800 font-bold underline">دیکھیں</button>
+                <div class="flex items-center justify-between bg-white/70 p-1.5 rounded-lg border border-dashed border-slate-300 text-[11px] text-slate-400 font-bold">
+                  <span><i class="fa-regular fa-image ml-1"></i> تصویر اپلوڈ نہیں ہے</span>
                 </div>
               </div>
             </div>
@@ -421,12 +419,12 @@
           <!-- اوسط سمری سٹرپ -->
           <div class="bg-amber-100/80 p-3 rounded-xl border border-amber-300 text-xs flex flex-wrap items-center justify-between gap-2 font-bold text-amber-950">
             <div>
-              <span>مجموعی یونٹس: <span id="sumWapdaUnits" class="font-mono font-black text-amber-900">279</span></span>
+              <span>مجموعی یونٹس: <span id="sumWapdaUnits" class="font-mono font-black text-amber-900">0</span></span>
               <span class="mx-2">•</span>
-              <span>مجموعی بل: Rs. <span id="sumWapdaBill" class="font-mono font-black text-amber-900">6,540</span></span>
+              <span>مجموعی بل: Rs. <span id="sumWapdaBill" class="font-mono font-black text-amber-900">0</span></span>
             </div>
             <div class="bg-amber-200/90 px-3 py-1 rounded-lg border border-amber-400">
-              <span>فی یونٹ ریٹ (6540 ÷ 279): <strong class="font-mono text-sm text-slate-900">Rs. <span id="calculatedUnitRate">23.44</span></strong></span>
+              <span>فی یونٹ ریٹ (<span id="sumWapdaBillInline">0</span> ÷ <span id="sumWapdaUnitsInline">0</span>): <strong class="font-mono text-sm text-slate-900">Rs. <span id="calculatedUnitRate">0.00</span></strong></span>
             </div>
           </div>
         </div>
@@ -439,7 +437,7 @@
                 <i class="fa-solid fa-gauge-high text-emerald-700"></i> سب میٹر ریڈنگ و یونٹس حساب (احسان اللہ)
               </h2>
               <span id="readingSyncStatusBadge" class="text-[11px] text-emerald-700 font-bold block mt-0.5">
-                <i class="fa-solid fa-link ml-1"></i> سب میٹر ریکارڈ (Oct-26) سے خودکار تصدیق شدہ
+                <i class="fa-solid fa-link ml-1"></i> سب میٹر ریکارڈ لوڈ ہو رہا ہے...
               </span>
             </div>
 
@@ -447,29 +445,28 @@
             <button type="button" onclick="triggerCamera('submeterPhoto')" class="admin-only owner-only text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-xl border border-emerald-300 font-bold flex items-center gap-1 shadow-2xs transition">
               <i class="fa-solid fa-camera text-emerald-700"></i> <span id="subPhotoLabel">سب میٹر فوٹو لیں</span>
             </button>
-            <input type="file" id="submeterPhoto" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoCapture('submeterPhoto', 'subPhotoLabel', 'submeterPreview')">
+            <input type="file" id="submeterPhoto" accept="image/*" class="hidden" onchange="handlePhotoCapture('submeterPhoto')">
           </div>
 
           <!-- ریڈنگ ان پٹس -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">سابقہ ریڈنگ (Previous Reading)</label>
-              <input type="number" id="tenantPrevReading" value="2121" oninput="calculateAll()"
+              <input type="number" id="tenantPrevReading" value="" placeholder="سابقہ ریڈنگ..." oninput="onMonthlyInputChanged()"
                 class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 font-bold text-slate-900 font-mono text-xs sm:text-sm">
             </div>
 
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">موجودہ ریڈنگ (Current Reading)</label>
-              <input type="number" id="tenantCurrReading" value="2150" oninput="calculateAll()"
+              <input type="number" id="tenantCurrReading" value="" placeholder="موجودہ ریڈنگ..." oninput="onMonthlyInputChanged()"
                 class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 font-bold text-slate-900 font-mono text-xs sm:text-sm">
             </div>
           </div>
 
           <!-- سب میٹر تصویر پریویو -->
           <div id="submeterPreview" class="pt-0.5">
-            <div class="flex items-center justify-between bg-emerald-50/80 p-2 rounded-xl border border-emerald-200 text-xs font-bold text-emerald-900">
-              <span><i class="fa-solid fa-image text-emerald-700 ml-1"></i> سب میٹر ریڈنگ فوٹو منسلک ہے</span>
-              <button type="button" onclick="viewPhoto('submeterPhoto')" class="underline text-emerald-800">تصویر دیکھیں</button>
+            <div class="flex items-center justify-between bg-slate-50 p-2 rounded-xl border border-dashed border-slate-300 text-xs font-bold text-slate-400">
+              <span><i class="fa-regular fa-image ml-1"></i> سب میٹر تصویر اپلوڈ نہیں ہے</span>
             </div>
           </div>
 
@@ -483,11 +480,11 @@
           <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 grid grid-cols-2 gap-3 text-center">
             <div>
               <span class="text-[11px] text-slate-500 font-bold block">استعمال شدہ یونٹس</span>
-              <span class="text-base sm:text-lg font-black text-slate-900 font-mono"><span id="tenantUnitsConsumed">29</span> Units</span>
+              <span class="text-base sm:text-lg font-black text-slate-900 font-mono"><span id="tenantUnitsConsumed">0</span> Units</span>
             </div>
             <div>
-              <span class="text-[11px] text-slate-500 font-bold block">سب میٹر بجلی بل (یونٹس × <span id="appliedRateLabel">23.44</span>)</span>
-              <span class="text-base sm:text-lg font-black text-amber-800 font-mono">Rs. <span id="tenantElecCost">680</span></span>
+              <span class="text-[11px] text-slate-500 font-bold block">سب میٹر بجلی بل (یونٹس × <span id="appliedRateLabel">0.00</span>)</span>
+              <span class="text-base sm:text-lg font-black text-amber-800 font-mono">Rs. <span id="tenantElecCost">0</span></span>
             </div>
           </div>
         </div>
@@ -512,26 +509,25 @@
                 <button type="button" onclick="triggerCamera('wasaBillPhoto')" class="admin-only owner-only text-[10px] bg-white text-cyan-800 px-1.5 py-0.5 rounded border border-cyan-300 font-bold">
                   <i class="fa-solid fa-camera"></i> <span id="wasaPhotoLabel">بل فوٹو</span>
                 </button>
-                <input type="file" id="wasaBillPhoto" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoCapture('wasaBillPhoto', 'wasaPhotoLabel', 'wasaPreview')">
+                <input type="file" id="wasaBillPhoto" accept="image/*" class="hidden" onchange="handlePhotoCapture('wasaBillPhoto')">
               </div>
 
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-[10px] font-bold text-slate-500">کل واسا بل</label>
-                  <input type="number" id="wasaTotalBill" placeholder="کل بل..." oninput="onWasaTotalInput()"
+                  <input type="number" id="wasaTotalBill" value="" placeholder="کل بل..." oninput="onWasaTotalInput()"
                     class="w-full px-2 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold font-mono">
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold text-cyan-800">1/3 حصہ (لاگو)</label>
-                  <input type="number" id="waterShareFinal" value="347" oninput="calculateAll()"
+                  <input type="number" id="waterShareFinal" value="" placeholder="حصہ..." oninput="onMonthlyInputChanged()"
                     class="w-full px-2 py-1 bg-cyan-50 border border-cyan-300 rounded-lg text-xs font-black text-cyan-950 font-mono">
                 </div>
               </div>
 
               <div id="wasaPreview" class="pt-0.5">
-                <div class="flex items-center justify-between bg-white p-1 rounded border border-cyan-200 text-[10px]">
-                  <span class="text-cyan-800 font-bold">تصویر منسلک ہے</span>
-                  <button type="button" onclick="viewPhoto('wasaBillPhoto')" class="underline text-cyan-900 font-bold">دیکھیں</button>
+                <div class="flex items-center justify-between bg-white/70 p-1 rounded border border-dashed border-slate-300 text-[10px] text-slate-400 font-bold">
+                  <span>تصویر اپلوڈ نہیں ہے</span>
                 </div>
               </div>
             </div>
@@ -545,26 +541,25 @@
                 <button type="button" onclick="triggerCamera('gasBillPhoto')" class="admin-only owner-only text-[10px] bg-white text-amber-800 px-1.5 py-0.5 rounded border border-amber-300 font-bold">
                   <i class="fa-solid fa-camera"></i> <span id="gasPhotoLabel">بل فوٹو</span>
                 </button>
-                <input type="file" id="gasBillPhoto" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoCapture('gasBillPhoto', 'gasPhotoLabel', 'gasPreview')">
+                <input type="file" id="gasBillPhoto" accept="image/*" class="hidden" onchange="handlePhotoCapture('gasBillPhoto')">
               </div>
 
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-[10px] font-bold text-slate-500">کل گیس بل</label>
-                  <input type="number" id="gasTotalBill" placeholder="کل بل..." oninput="onGasTotalInput()"
+                  <input type="number" id="gasTotalBill" value="" placeholder="کل بل..." oninput="onGasTotalInput()"
                     class="w-full px-2 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold font-mono">
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold text-amber-800">1/3 حصہ (لاگو)</label>
-                  <input type="number" id="gasShareFinal" value="410" oninput="calculateAll()"
+                  <input type="number" id="gasShareFinal" value="" placeholder="حصہ..." oninput="onMonthlyInputChanged()"
                     class="w-full px-2 py-1 bg-amber-50 border border-amber-300 rounded-lg text-xs font-black text-amber-950 font-mono">
                 </div>
               </div>
 
               <div id="gasPreview" class="pt-0.5">
-                <div class="flex items-center justify-between bg-white p-1 rounded border border-amber-200 text-[10px]">
-                  <span class="text-amber-800 font-bold">تصویر منسلک ہے</span>
-                  <button type="button" onclick="viewPhoto('gasBillPhoto')" class="underline text-amber-900 font-bold">دیکھیں</button>
+                <div class="flex items-center justify-between bg-white/70 p-1 rounded border border-dashed border-slate-300 text-[10px] text-slate-400 font-bold">
+                  <span>تصویر اپلوڈ نہیں ہے</span>
                 </div>
               </div>
             </div>
@@ -572,21 +567,21 @@
             <!-- ہاؤس رینٹ (مکان کا کرایہ) -->
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">مکان کا کرایہ (House Rent)</label>
-              <input type="number" id="baseRent" value="9000" oninput="calculateAll()"
+              <input type="number" id="baseRent" value="" placeholder="کرایہ درج کریں..." oninput="onMonthlyInputChanged()"
                 class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 font-bold text-slate-900 font-mono text-xs sm:text-sm">
             </div>
 
             <!-- انٹرنیٹ بل -->
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">انٹرنیٹ چارجز (Internet)</label>
-              <input type="number" id="internetCharge" value="1500" oninput="calculateAll()"
+              <input type="number" id="internetCharge" value="" placeholder="انٹرنیٹ بل..." oninput="onMonthlyInputChanged()"
                 class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 font-bold text-slate-900 font-mono text-xs sm:text-sm">
             </div>
 
             <!-- الیکٹرک موٹر / مینٹیننس -->
             <div class="sm:col-span-2">
               <label class="block text-xs font-bold text-slate-700 mb-1">الیکٹرک موٹر / مرمت چارجز</label>
-              <input type="number" id="motorMaintenanceCharge" value="300" oninput="calculateAll()"
+              <input type="number" id="motorMaintenanceCharge" value="" placeholder="موٹر چارجز..." oninput="onMonthlyInputChanged()"
                 class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 font-bold text-slate-900 font-mono text-xs sm:text-sm">
             </div>
 
@@ -607,14 +602,14 @@
             <!-- کٹوتی کا نام -->
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">کٹوتی کی تفصیل / نام</label>
-              <input type="text" id="deductionName" value="گندم پسوائی" placeholder="مثلاً: گندم پسوائی، الیکٹرک کام..." oninput="calculateAll()"
+              <input type="text" id="deductionName" value="" placeholder="مثلاً: گندم پسوائی، الیکٹرک کام..." oninput="onMonthlyInputChanged()"
                 class="w-full px-3 py-2 bg-rose-50/50 border border-rose-200 rounded-xl focus:ring-2 focus:ring-rose-500 font-bold text-slate-900 text-xs sm:text-sm">
             </div>
 
             <!-- کٹوتی کی رقم -->
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">کٹوتی کی رقم (PKR)</label>
-              <input type="number" id="deductionAmount" value="400" oninput="calculateAll()"
+              <input type="number" id="deductionAmount" value="" placeholder="رقم..." oninput="onMonthlyInputChanged()"
                 class="w-full px-3 py-2 bg-rose-50/50 border border-rose-200 rounded-xl focus:ring-2 focus:ring-rose-500 font-bold text-rose-800 font-mono text-xs sm:text-sm">
             </div>
 
@@ -630,7 +625,7 @@
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-                <input type="number" id="advancePaid" value="10000" oninput="onAdvanceInputChanged()"
+                <input type="number" id="advancePaid" value="" placeholder="ایڈوانس کٹوتی..." oninput="onAdvanceInputChanged()"
                   class="w-full px-3 py-2 bg-white border border-rose-300 rounded-xl focus:ring-2 focus:ring-rose-500 font-black text-rose-800 font-mono text-xs sm:text-sm">
 
                 <div class="bg-white/90 p-2 rounded-xl border border-rose-200 text-center">
@@ -1350,7 +1345,15 @@
       calculateAll();
     }
 
-    // 4. کیمرہ اور فوٹو اپلوڈ ہینڈلر
+    // 4. مستقل کیمرہ و فوٹو کلاؤڈ/لوکل اسٹوریج سسٹم (IndexedDB + GitHub Cloud + Local Server)
+    const PHOTO_SLOTS = {
+      m1BillPhoto: { labelId: 'm1PhotoLabel', previewId: 'm1Preview', defaultLabel: 'بل تصویر', emptyText: 'تصویر اپلوڈ نہیں ہے', title: 'واپڈا میٹر 1 بل تصویر', theme: 'amber' },
+      m2BillPhoto: { labelId: 'm2PhotoLabel', previewId: 'm2Preview', defaultLabel: 'بل تصویر', emptyText: 'تصویر اپلوڈ نہیں ہے', title: 'واپڈا میٹر 2 بل تصویر', theme: 'amber' },
+      submeterPhoto: { labelId: 'subPhotoLabel', previewId: 'submeterPreview', defaultLabel: 'سب میٹر فوٹو لیں', emptyText: 'سب میٹر تصویر اپلوڈ نہیں ہے', title: 'سب میٹر ریڈنگ تصویر', theme: 'emerald' },
+      wasaBillPhoto: { labelId: 'wasaPhotoLabel', previewId: 'wasaPreview', defaultLabel: 'بل فوٹو', emptyText: 'تصویر اپلوڈ نہیں ہے', title: 'واسا / پانی بل تصویر', theme: 'cyan' },
+      gasBillPhoto: { labelId: 'gasPhotoLabel', previewId: 'gasPreview', defaultLabel: 'بل فوٹو', emptyText: 'تصویر اپلوڈ نہیں ہے', title: 'سوئی گیس بل تصویر', theme: 'amber' }
+    };
+
     const capturedPhotos = {
       m1BillPhoto: null,
       m2BillPhoto: null,
@@ -1359,31 +1362,452 @@
       submeterPhoto: null
     };
 
+    let photosCloudIndex = {};
+    try {
+      photosCloudIndex = JSON.parse(localStorage.getItem('rental_photos_cloud_index_v1') || '{}');
+    } catch (e) {
+      photosCloudIndex = {};
+    }
+
+    // ترتیب وار کلاؤڈ سنک قطار تاکہ بیک وقت متعدد تصاویر یا بل محفوظ کرنے پر ٹکراؤ نہ ہو
+    let githubSyncQueue = Promise.resolve();
+    function enqueueGitHubTask(taskFn) {
+      const next = githubSyncQueue.then(() => taskFn()).catch(err => console.warn('Sync task error:', err));
+      githubSyncQueue = next.catch(() => {});
+      return next;
+    }
+
+    // IndexedDB برائے محفوظ و تیز مقامی تصویر اسٹوریج
+    function openPhotosIDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        const req = indexedDB.open('RentalBillingPhotosDB', 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('photos')) {
+            db.createObjectStore('photos', { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (e) => resolve(e.target.result);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function savePhotoToIDB(monthCode, photoKey, dataUrl, updatedAt) {
+      try {
+        const db = await openPhotosIDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction('photos', 'readwrite');
+          tx.objectStore('photos').put({
+            id: `${monthCode}__${photoKey}`,
+            monthCode,
+            photoKey,
+            dataUrl,
+            updatedAt
+          });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        console.warn('IDB save skipped:', e);
+      }
+    }
+
+    async function getPhotoFromIDB(monthCode, photoKey) {
+      try {
+        const db = await openPhotosIDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction('photos', 'readonly');
+          const req = tx.objectStore('photos').get(`${monthCode}__${photoKey}`);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function deletePhotoFromIDB(monthCode, photoKey) {
+      try {
+        const db = await openPhotosIDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction('photos', 'readwrite');
+          tx.objectStore('photos').delete(`${monthCode}__${photoKey}`);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // تصویر کو واضح کوالٹی برقرار رکھتے ہوئے ہلکا اور تیز کمپریس کرنا
+    function compressImageFile(file, maxDim = 1280, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          const img = new Image();
+          img.onload = function() {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(evt.target.result);
+          img.src = evt.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
     function triggerCamera(inputId) {
+      if (isMonthBeforeOctober2026()) {
+        alert("October 2026 سے پچھلے مہینوں میں تصویر اپلوڈ نہیں کی جا سکتی۔");
+        return;
+      }
       document.getElementById(inputId).click();
     }
 
-    function handlePhotoCapture(inputId, labelId, previewId) {
+    async function handlePhotoCapture(inputId) {
       const fileInput = document.getElementById(inputId);
-      if (fileInput.files && fileInput.files[0]) {
-        const file = fileInput.files[0];
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          capturedPhotos[inputId] = e.target.result;
-          document.getElementById(labelId).innerText = "تصویر محفوظ ہے ✓";
-          document.getElementById(previewId).classList.remove('hidden');
+      if (!fileInput.files || !fileInput.files[0]) return;
+
+      const file = fileInput.files[0];
+      const monthCode = getSelectedMonthCode();
+      const updatedAt = Date.now();
+      const slot = PHOTO_SLOTS[inputId];
+
+      const toast = document.getElementById('saveToast');
+      const toastText = document.getElementById('saveToastText');
+      toastText.innerHTML = `<i class="fa-solid fa-spinner fa-spin ml-1 text-emerald-200"></i> ${slot.title} پروسیس اور کلاؤڈ پر محفوظ ہو رہی ہے...`;
+      toast.classList.remove('hidden');
+
+      try {
+        const compressedDataUrl = await compressImageFile(file);
+
+        // 1. میموری اور IndexedDB میں فوری محفوظ کریں
+        capturedPhotos[inputId] = {
+          src: compressedDataUrl,
+          fallbackSrc: null,
+          updatedAt
         };
-        reader.readAsDataURL(file);
+        await savePhotoToIDB(monthCode, inputId, compressedDataUrl, updatedAt);
+
+        // 2. مقامی انڈیکس اپڈیٹ اور UI فورا تازہ کریں
+        if (!photosCloudIndex[monthCode]) photosCloudIndex[monthCode] = {};
+        photosCloudIndex[monthCode][inputId] = {
+          path: `data/photos/${monthCode}/${inputId}.jpg`,
+          updatedAt,
+          synced: false
+        };
+        localStorage.setItem('rental_photos_cloud_index_v1', JSON.stringify(photosCloudIndex));
+        renderSinglePhotoSlot(inputId, monthCode);
+
+        // 3. مقامی سرور (اگر پی سی پر چل رہا ہو) پر محفوظ کریں
+        fetch('/api/save-photo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ monthCode, photoKey: inputId, base64Data: compressedDataUrl, updatedAt })
+        }).catch(() => {});
+
+        // 4. گٹ ہب کلاؤڈ پر تصویر (.jpg) اور photos.json اپلوڈ کریں (پچھلی تصویر خودکار تبدیل ہو گی)
+        const uploadedOk = await syncPhotoToGitHubCloud(monthCode, inputId, compressedDataUrl, updatedAt);
+        if (uploadedOk) {
+          if (!photosCloudIndex[monthCode]) photosCloudIndex[monthCode] = {};
+          if (photosCloudIndex[monthCode][inputId]) {
+            photosCloudIndex[monthCode][inputId].synced = true;
+            localStorage.setItem('rental_photos_cloud_index_v1', JSON.stringify(photosCloudIndex));
+          }
+          toastText.innerHTML = `<i class="fa-solid fa-cloud-arrow-up ml-1 text-emerald-200"></i> ${slot.title} (${monthCode}) کلاؤڈ پر مستقل محفوظ ہو گئی!`;
+        } else {
+          toastText.innerHTML = `<i class="fa-solid fa-circle-check ml-1 text-emerald-200"></i> ${slot.title} ڈیوائس پر محفوظ ہو گئی (انٹرنیٹ پر کلاؤڈ سنک ہو گا)`;
+        }
+        setTimeout(() => toast.classList.add('hidden'), 4000);
+      } catch (err) {
+        console.error('Photo upload error:', err);
+        toastText.innerHTML = `تصویر محفوظ کرنے میں مسئلہ آیا۔ دوبارہ کوشش کریں۔`;
+        setTimeout(() => toast.classList.add('hidden'), 3500);
+      } finally {
+        fileInput.value = '';
+      }
+    }
+
+    function syncPhotoToGitHubCloud(monthCode, photoKey, dataUrl, updatedAt) {
+      return enqueueGitHubTask(async () => {
+        const token = getCloudToken();
+        if (!token) return false;
+
+        const repoBase = 'https://api.github.com/repos/waqasrasool11-8061/rental-submeter-billing/contents';
+        const imgRepoPath = `data/photos/${monthCode}/${photoKey}.jpg`;
+        const base64Img = dataUrl.replace(/^data:image\/\w+;base64,/, '');
+
+        try {
+          // الف) چیک کریں اگر اس مہینے کی پرانی تصویر موجود ہے تو اس کا SHA لے کر اسے نئی تصویر سے تبدیل کریں
+          let existingImgSha = undefined;
+          const getImgRes = await fetch(`${repoBase}/${imgRepoPath}`, {
+            headers: { 'Authorization': 'token ' + token, 'User-Agent': 'PortalAutoSync' }
+          });
+          if (getImgRes.ok) {
+            const imgInfo = await getImgRes.json();
+            existingImgSha = imgInfo.sha;
+          }
+
+          const putImgBody = {
+            message: `Cloud Photo Sync: ${monthCode} ${photoKey}`,
+            content: base64Img
+          };
+          if (existingImgSha) putImgBody.sha = existingImgSha;
+
+          const putImgRes = await fetch(`${repoBase}/${imgRepoPath}`, {
+            method: 'PUT',
+            headers: {
+              'Authorization': 'token ' + token,
+              'User-Agent': 'PortalAutoSync',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(putImgBody)
+          });
+
+          if (!putImgRes.ok) return false;
+
+          // ب) data/photos.json انڈیکس اپڈیٹ کریں
+          let existingIndexSha = undefined;
+          let latestRemoteIndex = {};
+          const getIdxRes = await fetch(`${repoBase}/data/photos.json`, {
+            headers: { 'Authorization': 'token ' + token, 'User-Agent': 'PortalAutoSync' }
+          });
+          if (getIdxRes.ok) {
+            const idxInfo = await getIdxRes.json();
+            existingIndexSha = idxInfo.sha;
+            try {
+              const decodedBytes = Uint8Array.from(atob(idxInfo.content.replace(/\n/g, '')), c => c.charCodeAt(0));
+              latestRemoteIndex = JSON.parse(new TextDecoder().decode(decodedBytes));
+            } catch (e) {
+              latestRemoteIndex = {};
+            }
+          }
+
+          if (!latestRemoteIndex[monthCode]) latestRemoteIndex[monthCode] = {};
+          latestRemoteIndex[monthCode][photoKey] = {
+            path: imgRepoPath,
+            updatedAt
+          };
+
+          // مقامی انڈیکس بھی ہم آہنگ رکھیں
+          photosCloudIndex = latestRemoteIndex;
+          localStorage.setItem('rental_photos_cloud_index_v1', JSON.stringify(photosCloudIndex));
+
+          const jsonStr = JSON.stringify(latestRemoteIndex, null, 2);
+          const utf8Bytes = new TextEncoder().encode(jsonStr);
+          let binaryStr = '';
+          utf8Bytes.forEach(b => binaryStr += String.fromCharCode(b));
+          const base64Idx = btoa(binaryStr);
+
+          const putIdxBody = {
+            message: `Cloud Photo Index Sync: ${monthCode} ${photoKey}`,
+            content: base64Idx
+          };
+          if (existingIndexSha) putIdxBody.sha = existingIndexSha;
+
+          const putIdxRes = await fetch(`${repoBase}/data/photos.json`, {
+            method: 'PUT',
+            headers: {
+              'Authorization': 'token ' + token,
+              'User-Agent': 'PortalAutoSync',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(putIdxBody)
+          });
+
+          return putIdxRes.ok;
+        } catch (err) {
+          console.warn('Cloud photo sync error:', err);
+          return false;
+        }
+      });
+    }
+
+    async function deletePhoto(inputId) {
+      if (currentRole !== 'admin') {
+        alert("صرف ایڈمن کو تصویر حذف کرنے کی اجازت ہے۔");
+        return;
+      }
+      const monthCode = getSelectedMonthCode();
+      const slot = PHOTO_SLOTS[inputId];
+      if (!confirm(`کیا آپ واقعی ماہ ${monthCode} کی "${slot.title}" حذف کرنا چاہتے ہیں؟`)) return;
+
+      capturedPhotos[inputId] = null;
+      await deletePhotoFromIDB(monthCode, inputId);
+
+      if (photosCloudIndex[monthCode] && photosCloudIndex[monthCode][inputId]) {
+        delete photosCloudIndex[monthCode][inputId];
+        localStorage.setItem('rental_photos_cloud_index_v1', JSON.stringify(photosCloudIndex));
+      }
+      renderSinglePhotoSlot(inputId, monthCode);
+
+      fetch('/api/delete-photo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ monthCode, photoKey: inputId })
+      }).catch(() => {});
+
+      enqueueGitHubTask(async () => {
+        const token = getCloudToken();
+        if (!token) return;
+        const repoBase = 'https://api.github.com/repos/waqasrasool11-8061/rental-submeter-billing/contents';
+        const imgRepoPath = `data/photos/${monthCode}/${inputId}.jpg`;
+        try {
+          const getImgRes = await fetch(`${repoBase}/${imgRepoPath}`, {
+            headers: { 'Authorization': 'token ' + token, 'User-Agent': 'PortalAutoSync' }
+          });
+          if (getImgRes.ok) {
+            const imgInfo = await getImgRes.json();
+            await fetch(`${repoBase}/${imgRepoPath}`, {
+              method: 'DELETE',
+              headers: {
+                'Authorization': 'token ' + token,
+                'User-Agent': 'PortalAutoSync',
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                message: `Delete photo: ${monthCode} ${inputId}`,
+                sha: imgInfo.sha
+              })
+            });
+          }
+
+          const getIdxRes = await fetch(`${repoBase}/data/photos.json`, {
+            headers: { 'Authorization': 'token ' + token, 'User-Agent': 'PortalAutoSync' }
+          });
+          if (getIdxRes.ok) {
+            const idxInfo = await getIdxRes.json();
+            const decodedBytes = Uint8Array.from(atob(idxInfo.content.replace(/\n/g, '')), c => c.charCodeAt(0));
+            const latestIdx = JSON.parse(new TextDecoder().decode(decodedBytes));
+            if (latestIdx[monthCode] && latestIdx[monthCode][inputId]) {
+              delete latestIdx[monthCode][inputId];
+              photosCloudIndex = latestIdx;
+              localStorage.setItem('rental_photos_cloud_index_v1', JSON.stringify(photosCloudIndex));
+
+              const jsonStr = JSON.stringify(latestIdx, null, 2);
+              const utf8Bytes = new TextEncoder().encode(jsonStr);
+              let binaryStr = '';
+              utf8Bytes.forEach(b => binaryStr += String.fromCharCode(b));
+              await fetch(`${repoBase}/data/photos.json`, {
+                method: 'PUT',
+                headers: {
+                  'Authorization': 'token ' + token,
+                  'User-Agent': 'PortalAutoSync',
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                  message: `Remove photo entry: ${monthCode} ${inputId}`,
+                  content: btoa(binaryStr),
+                  sha: idxInfo.sha
+                })
+              });
+            }
+          }
+        } catch (e) {
+          console.warn('Cloud delete photo error:', e);
+        }
+      });
+    }
+
+    async function loadMonthPhotos(monthCode) {
+      const keys = Object.keys(PHOTO_SLOTS);
+      await Promise.all(keys.map(async (key) => {
+        const localRec = await getPhotoFromIDB(monthCode, key);
+        const cloudEntry = photosCloudIndex[monthCode] && photosCloudIndex[monthCode][key] ? photosCloudIndex[monthCode][key] : null;
+
+        if (cloudEntry && cloudEntry.path) {
+          const cloudUrl = `https://raw.githubusercontent.com/waqasrasool11-8061/rental-submeter-billing/main/${cloudEntry.path}?t=${cloudEntry.updatedAt || Date.now()}`;
+          const localRelativeUrl = `./${cloudEntry.path}?t=${cloudEntry.updatedAt || Date.now()}`;
+          if (localRec && localRec.updatedAt >= (cloudEntry.updatedAt || 0)) {
+            capturedPhotos[key] = { src: localRec.dataUrl, fallbackSrc: cloudUrl, updatedAt: localRec.updatedAt };
+          } else {
+            capturedPhotos[key] = { src: cloudUrl, fallbackSrc: localRec ? localRec.dataUrl : localRelativeUrl, updatedAt: cloudEntry.updatedAt };
+          }
+        } else if (localRec && localRec.dataUrl) {
+          capturedPhotos[key] = { src: localRec.dataUrl, fallbackSrc: null, updatedAt: localRec.updatedAt };
+        } else {
+          capturedPhotos[key] = null;
+        }
+        renderSinglePhotoSlot(key, monthCode);
+      }));
+    }
+
+    function renderSinglePhotoSlot(inputId, monthCode) {
+      const slot = PHOTO_SLOTS[inputId];
+      const labelEl = document.getElementById(slot.labelId);
+      const previewEl = document.getElementById(slot.previewId);
+      const photoObj = capturedPhotos[inputId];
+
+      if (!previewEl) return;
+
+      if (photoObj && photoObj.src) {
+        if (labelEl) labelEl.innerText = "تبدیل کریں";
+        const isSmall = inputId === 'wasaBillPhoto' || inputId === 'gasBillPhoto';
+        const borderTheme = slot.theme === 'cyan' ? 'border-cyan-300' : (slot.theme === 'emerald' ? 'border-emerald-300' : 'border-amber-300');
+        const textTheme = slot.theme === 'cyan' ? 'text-cyan-900' : (slot.theme === 'emerald' ? 'text-emerald-800' : 'text-amber-800');
+
+        previewEl.innerHTML = `
+          <div class="flex items-center justify-between bg-white/95 p-1.5 rounded-lg border ${borderTheme} ${isSmall ? 'text-[10px]' : 'text-[11px]'} gap-2 shadow-2xs">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <img src="${photoObj.src}" onerror="if(this.dataset.fb && this.src !== this.dataset.fb){this.src=this.dataset.fb;}" data-fb="${photoObj.fallbackSrc || ''}" class="w-7 h-7 rounded object-cover border border-slate-200 shrink-0 cursor-pointer" onclick="viewPhoto('${inputId}')" alt="Preview">
+              <span class="text-emerald-700 font-bold truncate"><i class="fa-solid fa-circle-check text-xs ml-0.5"></i> محفوظ (${monthCode})</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="viewPhoto('${inputId}')" class="${textTheme} font-extrabold underline hover:opacity-80">دیکھیں</button>
+              <button type="button" onclick="deletePhoto('${inputId}')" class="admin-only owner-only text-rose-600 hover:text-rose-800 font-bold" title="تصویر حذف کریں">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        if (labelEl) labelEl.innerText = slot.defaultLabel;
+        previewEl.innerHTML = `
+          <div class="flex items-center justify-between bg-white/70 p-1.5 rounded-lg border border-dashed border-slate-300 text-[10px] text-slate-400 font-bold">
+            <span><i class="fa-regular fa-image ml-1"></i> ${slot.emptyText}</span>
+          </div>
+        `;
       }
     }
 
     function viewPhoto(inputId) {
-      if (capturedPhotos[inputId]) {
-        document.getElementById('imageViewerSrc').src = capturedPhotos[inputId];
-        document.getElementById('imageViewTitle').innerText = "محفوظ شدہ تصویر";
+      const photoObj = capturedPhotos[inputId];
+      const slot = PHOTO_SLOTS[inputId];
+      if (photoObj && photoObj.src) {
+        const imgEl = document.getElementById('imageViewerSrc');
+        imgEl.onerror = function() {
+          if (photoObj.fallbackSrc && imgEl.src !== photoObj.fallbackSrc) {
+            imgEl.src = photoObj.fallbackSrc;
+          }
+        };
+        imgEl.src = photoObj.src;
+        document.getElementById('imageViewTitle').innerText = `${slot ? slot.title : 'محفوظ شدہ تصویر'} (${getSelectedMonthCode()})`;
         document.getElementById('imageViewerModal').classList.remove('hidden');
       } else {
-        alert("اس سیکشن میں ابھی تصویر منسلک نہیں کی گئی ہے۔");
+        alert("اس مہینے کے لیے اس سیکشن میں ابھی تصویر اپلوڈ نہیں کی گئی ہے۔");
       }
     }
 
@@ -1473,7 +1897,62 @@
       document.getElementById('historyModal').classList.add('hidden');
     }
 
-    // 6. مہینہ سلیکٹر، اکتوبر 2026 چیکنگ و سب میٹر ربط
+    // 6. مہینہ سلیکٹر، اکتوبر 2026 ریکارڈ لوڈنگ، خالی مہینے اور خودکار موجودہ مہینہ
+    const OCTOBER_2026_FALLBACK = {
+      m1Units: '139',
+      m1Bill: '3254',
+      m2Units: '140',
+      m2Bill: '3286',
+      prevReading: '2121',
+      currReading: '2150',
+      wasaTotalBill: '',
+      waterShareFinal: '347',
+      gasTotalBill: '',
+      gasShareFinal: '410',
+      baseRent: '9000',
+      internetCharge: '1500',
+      motorMaintenanceCharge: '300',
+      deductionName: 'گندم پسوائی',
+      deductionAmount: '400',
+      advance: '10000'
+    };
+
+    const MONTHLY_INPUT_KEYS = [
+      'm1Units', 'm1Bill', 'm2Units', 'm2Bill',
+      'tenantPrevReading', 'tenantCurrReading',
+      'wasaTotalBill', 'waterShareFinal',
+      'gasTotalBill', 'gasShareFinal',
+      'baseRent', 'internetCharge', 'motorMaintenanceCharge',
+      'deductionName', 'deductionAmount', 'advancePaid'
+    ];
+
+    let isProgrammaticMonthLoad = false;
+
+    function setSelectorToCurrentMonth() {
+      const now = new Date();
+      const monthNames = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      const mName = monthNames[now.getMonth()];
+      const yStr = String(now.getFullYear());
+
+      const mSel = document.getElementById('billingMonthSelect');
+      const ySel = document.getElementById('billingYearSelect');
+
+      if (mSel) mSel.value = mName;
+      if (ySel) {
+        const exists = Array.from(ySel.options).some(opt => opt.value === yStr);
+        if (!exists) {
+          const opt = document.createElement('option');
+          opt.value = yStr;
+          opt.textContent = yStr;
+          ySel.appendChild(opt);
+        }
+        ySel.value = yStr;
+      }
+    }
+
     function getSelectedMonthCode() {
       const monthSel = document.getElementById('billingMonthSelect');
       const opt = monthSel.options[monthSel.selectedIndex];
@@ -1493,7 +1972,7 @@
       return false;
     }
 
-    function syncSubmeterWithCurrentMonth() {
+    function syncSubmeterWithCurrentMonth(savedBill) {
       const targetMonthCode = getSelectedMonthCode();
       const foundRecord = meterHistory.find(r => r.month.toLowerCase() === targetMonthCode.toLowerCase());
 
@@ -1506,20 +1985,116 @@
         warningEl.classList.add('hidden');
         badgeEl.innerHTML = `<i class="fa-solid fa-link ml-1"></i> سب میٹر ریکارڈ (${foundRecord.month}) سے خودکار تصدیق شدہ (ریڈنگ تاریخ: ${foundRecord.date})`;
         badgeEl.className = "text-[11px] text-emerald-700 font-bold block mt-0.5";
+      } else if (savedBill && (savedBill.prevReading !== '' || savedBill.currReading !== '')) {
+        document.getElementById('tenantPrevReading').value = savedBill.prevReading || '';
+        document.getElementById('tenantCurrReading').value = savedBill.currReading || '';
+        warningEl.classList.add('hidden');
+        badgeEl.innerHTML = `<i class="fa-solid fa-circle-check ml-1"></i> محفوظ شدہ بل (${targetMonthCode}) کی ریڈنگ لوڈ شدہ`;
+        badgeEl.className = "text-[11px] text-emerald-700 font-bold block mt-0.5";
       } else {
-        const lastKnown = meterHistory.length > 0 ? meterHistory[meterHistory.length - 1] : { curr: 0 };
-        document.getElementById('tenantPrevReading').value = lastKnown.curr;
-        document.getElementById('tenantCurrReading').value = '';
+        // نیا یا غیر درج شدہ مہینہ: تمام ریڈنگ سیلز بالکل خالی رہیں گی
+        if (!document.getElementById('tenantPrevReading').value) {
+          document.getElementById('tenantPrevReading').value = '';
+        }
+        if (!document.getElementById('tenantCurrReading').value) {
+          document.getElementById('tenantCurrReading').value = '';
+        }
         warningEl.classList.remove('hidden');
-        badgeEl.innerHTML = `<i class="fa-solid fa-circle-exclamation ml-1 text-amber-600"></i> ماہ ${targetMonthCode} کی ریڈنگ موجود نہیں ہے`;
+        badgeEl.innerHTML = `<i class="fa-solid fa-circle-exclamation ml-1 text-amber-600"></i> ماہ ${targetMonthCode} کی ریڈنگ ابھی درج نہیں ہے`;
         badgeEl.className = "text-[11px] text-amber-700 font-bold block mt-0.5";
       }
+    }
+
+    function clearAllMonthlyInputs() {
+      MONTHLY_INPUT_KEYS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+    }
+
+    function applyMonthlyBillToInputs(monthStr, monthCode) {
+      isProgrammaticMonthLoad = true;
+      try {
+        clearAllMonthlyInputs();
+
+        const savedBill = savedBills.find(b => (b.month || '').toLowerCase() === monthStr.toLowerCase());
+        let draft = null;
+        try {
+          draft = JSON.parse(localStorage.getItem(`monthly_draft_v2_${monthCode}`) || 'null');
+        } catch (e) {
+          draft = null;
+        }
+
+        if (savedBill) {
+          const isOct26 = monthStr.toLowerCase() === 'october 2026';
+          const fb = isOct26 ? OCTOBER_2026_FALLBACK : {};
+          const pick = (val, fbVal) => (val !== undefined && val !== null && val !== '') ? val : (fbVal !== undefined ? fbVal : '');
+
+          document.getElementById('m1Units').value = pick(savedBill.m1Units, fb.m1Units);
+          document.getElementById('m1Bill').value = pick(savedBill.m1Bill, fb.m1Bill);
+          document.getElementById('m2Units').value = pick(savedBill.m2Units, fb.m2Units);
+          document.getElementById('m2Bill').value = pick(savedBill.m2Bill, fb.m2Bill);
+
+          document.getElementById('wasaTotalBill').value = pick(savedBill.wasaTotalBill, fb.wasaTotalBill);
+          document.getElementById('waterShareFinal').value = pick(savedBill.waterShareFinal, fb.waterShareFinal);
+          document.getElementById('gasTotalBill').value = pick(savedBill.gasTotalBill, fb.gasTotalBill);
+          document.getElementById('gasShareFinal').value = pick(savedBill.gasShareFinal, fb.gasShareFinal);
+
+          document.getElementById('baseRent').value = pick(savedBill.baseRent, fb.baseRent);
+          document.getElementById('internetCharge').value = pick(savedBill.internetCharge, fb.internetCharge);
+          document.getElementById('motorMaintenanceCharge').value = pick(savedBill.motorMaintenanceCharge, fb.motorMaintenanceCharge);
+
+          document.getElementById('deductionName').value = pick(savedBill.deductionName, fb.deductionName);
+          document.getElementById('deductionAmount').value = pick(savedBill.deductionAmount, fb.deductionAmount);
+          document.getElementById('advancePaid').value = pick(savedBill.advance, fb.advance);
+
+          if (savedBill.m1Ref) document.getElementById('m1MeterNumber').value = savedBill.m1Ref;
+          if (savedBill.m2Ref) document.getElementById('m2MeterNumber').value = savedBill.m2Ref;
+
+          syncSubmeterWithCurrentMonth(savedBill);
+        } else if (draft) {
+          MONTHLY_INPUT_KEYS.forEach(id => {
+            const el = document.getElementById(id);
+            if (el && draft[id] !== undefined) el.value = draft[id];
+          });
+          syncSubmeterWithCurrentMonth(null);
+        } else {
+          // خالی مہینہ (مثلاً دسمبر یا نومبر): تمام سیلز خالی
+          syncSubmeterWithCurrentMonth(null);
+        }
+      } finally {
+        isProgrammaticMonthLoad = false;
+      }
+    }
+
+    function saveDraftForCurrentMonth() {
+      if (isProgrammaticMonthLoad || isMonthBeforeOctober2026()) return;
+      const monthCode = getSelectedMonthCode();
+      const draft = {};
+      let hasAnyValue = false;
+      MONTHLY_INPUT_KEYS.forEach(id => {
+        const el = document.getElementById(id);
+        const v = el ? el.value : '';
+        draft[id] = v;
+        if (v !== '') hasAnyValue = true;
+      });
+      if (hasAnyValue) {
+        localStorage.setItem(`monthly_draft_v2_${monthCode}`, JSON.stringify(draft));
+      } else {
+        localStorage.removeItem(`monthly_draft_v2_${monthCode}`);
+      }
+    }
+
+    function onMonthlyInputChanged() {
+      saveDraftForCurrentMonth();
+      calculateAll();
     }
 
     function onMonthOrYearChanged() {
       const m = document.getElementById('billingMonthSelect').value;
       const y = document.getElementById('billingYearSelect').value;
       const monthStr = `${m} ${y}`;
+      const monthCode = getSelectedMonthCode();
 
       document.getElementById('currentMonthBadge').innerText = `Month: ${monthStr}`;
       document.getElementById('kpiMonth').innerText = `${monthStr}`;
@@ -1538,10 +2113,22 @@
         noRecNotice.classList.add('hidden');
         actualContent.classList.remove('hidden');
         actionBtns.classList.remove('opacity-40', 'pointer-events-none');
-        syncSubmeterWithCurrentMonth();
+        applyMonthlyBillToInputs(monthStr, monthCode);
+        loadMonthPhotos(monthCode);
       }
 
       calculateAll();
+    }
+
+    function jumpToMonth(monthStr) {
+      if (!monthStr) return;
+      const parts = monthStr.trim().split(/\s+/);
+      if (parts.length >= 2) {
+        document.getElementById('billingMonthSelect').value = parts[0];
+        document.getElementById('billingYearSelect').value = parts[1];
+        onMonthOrYearChanged();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     // 7. ایڈوانس لیجر لاجک (سابقہ ٹیسٹ ڈیٹا صاف شدہ)
@@ -1619,6 +2206,7 @@
     }
 
     function onAdvanceInputChanged() {
+      saveDraftForCurrentMonth();
       calculateAll();
     }
 
@@ -1627,7 +2215,10 @@
       if (wasaTotal > 0) {
         const oneThird = Math.round(wasaTotal / 3);
         document.getElementById('waterShareFinal').value = oneThird;
+      } else {
+        document.getElementById('waterShareFinal').value = '';
       }
+      saveDraftForCurrentMonth();
       calculateAll();
     }
 
@@ -1636,7 +2227,10 @@
       if (gasTotal > 0) {
         const oneThird = Math.round(gasTotal / 3);
         document.getElementById('gasShareFinal').value = oneThird;
+      } else {
+        document.getElementById('gasShareFinal').value = '';
       }
+      saveDraftForCurrentMonth();
       calculateAll();
     }
 
@@ -1667,18 +2261,24 @@
 
       document.getElementById('sumWapdaUnits').innerText = sumUnits.toLocaleString();
       document.getElementById('sumWapdaBill').innerText = sumBill.toLocaleString();
+      const billInlineEl = document.getElementById('sumWapdaBillInline');
+      const unitsInlineEl = document.getElementById('sumWapdaUnitsInline');
+      if (billInlineEl) billInlineEl.innerText = sumBill.toLocaleString();
+      if (unitsInlineEl) unitsInlineEl.innerText = sumUnits.toLocaleString();
+
       document.getElementById('calculatedUnitRate').innerText = unitRate.toFixed(2);
       document.getElementById('appliedRateLabel').innerText = unitRate.toFixed(2);
       document.getElementById('kpiRate').innerText = unitRate.toFixed(2);
 
-      const prev = parseFloat(document.getElementById('tenantPrevReading').value) || 0;
+      const prevInput = document.getElementById('tenantPrevReading').value;
+      const prev = prevInput !== '' ? parseFloat(prevInput) : 0;
       const currInput = document.getElementById('tenantCurrReading').value;
       const curr = currInput !== '' ? parseFloat(currInput) : 0;
       
       let tenantUnits = 0;
       let tenantElecCost = 0;
 
-      if (currInput !== '' && curr >= prev) {
+      if (prevInput !== '' && currInput !== '' && curr >= prev) {
         tenantUnits = curr - prev;
         tenantElecCost = Math.round(tenantUnits * unitRate);
       }
@@ -1697,7 +2297,13 @@
       const deductAmount = parseFloat(document.getElementById('deductionAmount').value) || 0;
 
       const advancePaid = parseFloat(document.getElementById('advancePaid').value) || 0;
-      const remainingLedger = Math.max(0, availableAdvancePool - advancePaid);
+      const currentMonthStr = `${document.getElementById('billingMonthSelect').value} ${document.getElementById('billingYearSelect').value}`;
+      const otherMonthsSavedAdvance = (typeof savedBills !== 'undefined' && Array.isArray(savedBills))
+        ? savedBills
+            .filter(b => (b.month || '').toLowerCase() !== currentMonthStr.toLowerCase())
+            .reduce((sum, b) => sum + (parseFloat(b.advance || 0) || 0), 0)
+        : 0;
+      const remainingLedger = Math.max(0, availableAdvancePool - otherMonthsSavedAdvance - advancePaid);
 
       document.getElementById('ledgerBadgeBalance').innerText = `Rs. ${remainingLedger.toLocaleString()}`;
       document.getElementById('topLedgerBalanceBadge').innerText = `Rs. ${remainingLedger.toLocaleString()}`;
@@ -1718,7 +2324,7 @@
       document.getElementById('kpiGrandTotal').innerText = grandTotal.toLocaleString();
 
       // اپڈیٹ انگلش رسید
-      document.getElementById('slipPrev').innerText = prev;
+      document.getElementById('slipPrev').innerText = prevInput !== '' ? prev : 'N/A';
       document.getElementById('slipCurr').innerText = currInput !== '' ? curr : 'N/A';
       document.getElementById('slipUnits').innerText = tenantUnits;
       document.getElementById('slipUnitsSmall').innerText = tenantUnits;
@@ -1760,88 +2366,102 @@
     // 9. بل محفوظ اور لاک کرنے کا سسٹم مع خودکار کلاؤڈ سنک
     let savedBills = JSON.parse(localStorage.getItem('saved_rental_bills_archive')) || [];
 
-    async function syncBillsToGitHubCloud(billsArray) {
+    function syncBillsToGitHubCloud(billsArray) {
       const toast = document.getElementById('saveToast');
       const toastText = document.getElementById('saveToastText');
       toastText.innerHTML = `<i class="fa-solid fa-spinner fa-spin ml-1 text-emerald-200"></i> بل کلاؤڈ پر خودکار محفوظ ہو رہا ہے...`;
       toast.classList.remove('hidden');
 
-      const token = getCloudToken();
-      if (!token) return;
+      return enqueueGitHubTask(async () => {
+        const token = getCloudToken();
+        if (!token) return;
 
-      try {
-        const getRes = await fetch('https://api.github.com/repos/waqasrasool11-8061/rental-submeter-billing/contents/data/bills.json', {
-          headers: { 'Authorization': 'token ' + token, 'User-Agent': 'PortalAutoSync' }
-        });
-        const fileInfo = await getRes.json();
-        const currentSha = fileInfo.sha;
+        try {
+          const getRes = await fetch('https://api.github.com/repos/waqasrasool11-8061/rental-submeter-billing/contents/data/bills.json', {
+            headers: { 'Authorization': 'token ' + token, 'User-Agent': 'PortalAutoSync' }
+          });
+          let currentSha = undefined;
+          if (getRes.ok) {
+            const fileInfo = await getRes.json();
+            currentSha = fileInfo.sha;
+          }
 
-        const jsonStr = JSON.stringify(billsArray, null, 2);
-        const utf8Bytes = new TextEncoder().encode(jsonStr);
-        let binaryStr = '';
-        utf8Bytes.forEach(b => binaryStr += String.fromCharCode(b));
-        const base64Content = btoa(binaryStr);
+          const jsonStr = JSON.stringify(billsArray, null, 2);
+          const utf8Bytes = new TextEncoder().encode(jsonStr);
+          let binaryStr = '';
+          utf8Bytes.forEach(b => binaryStr += String.fromCharCode(b));
+          const base64Content = btoa(binaryStr);
 
-        const putRes = await fetch('https://api.github.com/repos/waqasrasool11-8061/rental-submeter-billing/contents/data/bills.json', {
-          method: 'PUT',
-          headers: {
-            'Authorization': 'token ' + token,
-            'User-Agent': 'PortalAutoSync',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
+          const bodyObj = {
             message: `Automated Cloud Sync: Updated bills archive (${billsArray.length} records)`,
-            content: base64Content,
-            sha: currentSha
-          })
-        });
+            content: base64Content
+          };
+          if (currentSha) bodyObj.sha = currentSha;
 
-        if (putRes.ok) {
-          toastText.innerHTML = `<i class="fa-solid fa-cloud-arrow-up ml-1 text-emerald-200"></i> بل کلاؤڈ پر 100% خودکار محفوظ و لائیو ہو گیا!`;
-          setTimeout(() => toast.classList.add('hidden'), 4000);
-        } else {
+          const putRes = await fetch('https://api.github.com/repos/waqasrasool11-8061/rental-submeter-billing/contents/data/bills.json', {
+            method: 'PUT',
+            headers: {
+              'Authorization': 'token ' + token,
+              'User-Agent': 'PortalAutoSync',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(bodyObj)
+          });
+
+          if (putRes.ok) {
+            toastText.innerHTML = `<i class="fa-solid fa-cloud-arrow-up ml-1 text-emerald-200"></i> بل اور تصاویر کلاؤڈ پر 100% محفوظ و لائیو ہو گئیں!`;
+            setTimeout(() => toast.classList.add('hidden'), 4000);
+          } else {
+            toastText.innerHTML = `بل محفوظ ہو گیا۔ (لوکل کیشے فعال)`;
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+          }
+        } catch (err) {
+          console.warn('Cloud sync error:', err);
           toastText.innerHTML = `بل محفوظ ہو گیا۔ (لوکل کیشے فعال)`;
           setTimeout(() => toast.classList.add('hidden'), 3000);
         }
-      } catch (err) {
-        console.warn('Cloud sync error:', err);
-        toastText.innerHTML = `بل محفوظ ہو گیا۔ (لوکل کیشے فعال)`;
-        setTimeout(() => toast.classList.add('hidden'), 3000);
-      }
+      });
     }
 
-    async function syncReadingsToGitHubCloud(readingsArray) {
-      const token = getCloudToken();
-      if (!token) return;
-      try {
-        const getRes = await fetch('https://api.github.com/repos/waqasrasool11-8061/rental-submeter-billing/contents/data/readings.json', {
-          headers: { 'Authorization': 'token ' + token, 'User-Agent': 'PortalAutoSync' }
-        });
-        const fileInfo = await getRes.json();
-        const currentSha = fileInfo.sha;
+    function syncReadingsToGitHubCloud(readingsArray) {
+      return enqueueGitHubTask(async () => {
+        const token = getCloudToken();
+        if (!token) return;
+        try {
+          const getRes = await fetch('https://api.github.com/repos/waqasrasool11-8061/rental-submeter-billing/contents/data/readings.json', {
+            headers: { 'Authorization': 'token ' + token, 'User-Agent': 'PortalAutoSync' }
+          });
+          let currentSha = undefined;
+          if (getRes.ok) {
+            const fileInfo = await getRes.json();
+            currentSha = fileInfo.sha;
+          }
 
-        const jsonStr = JSON.stringify(readingsArray, null, 2);
-        const utf8Bytes = new TextEncoder().encode(jsonStr);
-        let binaryStr = '';
-        utf8Bytes.forEach(b => binaryStr += String.fromCharCode(b));
-        const base64Content = btoa(binaryStr);
+          const jsonStr = JSON.stringify(readingsArray, null, 2);
+          const utf8Bytes = new TextEncoder().encode(jsonStr);
+          let binaryStr = '';
+          utf8Bytes.forEach(b => binaryStr += String.fromCharCode(b));
+          const base64Content = btoa(binaryStr);
 
-        await fetch('https://api.github.com/repos/waqasrasool11-8061/rental-submeter-billing/contents/data/readings.json', {
-          method: 'PUT',
-          headers: {
-            'Authorization': 'token ' + token,
-            'User-Agent': 'PortalAutoSync',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
+          const bodyObj = {
             message: `Automated Cloud Sync: Updated readings history (${readingsArray.length} months)`,
-            content: base64Content,
-            sha: currentSha
-          })
-        });
-      } catch (err) {
-        console.warn('Readings sync error:', err);
-      }
+            content: base64Content
+          };
+          if (currentSha) bodyObj.sha = currentSha;
+
+          await fetch('https://api.github.com/repos/waqasrasool11-8061/rental-submeter-billing/contents/data/readings.json', {
+            method: 'PUT',
+            headers: {
+              'Authorization': 'token ' + token,
+              'User-Agent': 'PortalAutoSync',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(bodyObj)
+          });
+        } catch (err) {
+          console.warn('Readings sync error:', err);
+        }
+      });
     }
 
     function saveAndLockCurrentBill() {
@@ -1853,6 +2473,7 @@
       const monthSel = document.getElementById('billingMonthSelect').value;
       const yearSel = document.getElementById('billingYearSelect').value;
       const monthStr = `${monthSel} ${yearSel}`;
+      const monthCode = getSelectedMonthCode();
 
       const tenant = document.getElementById('tenantName').value || 'احسان اللہ';
       const prev = document.getElementById('tenantPrevReading').value;
@@ -1871,17 +2492,31 @@
         tenant: tenant,
         m1Ref: document.getElementById('m1MeterNumber').value,
         m2Ref: document.getElementById('m2MeterNumber').value,
+        m1Units: document.getElementById('m1Units').value,
+        m1Bill: document.getElementById('m1Bill').value,
+        m2Units: document.getElementById('m2Units').value,
+        m2Bill: document.getElementById('m2Bill').value,
         prevReading: prev,
         currReading: curr,
         units: units,
         rate: rate,
+        wasaTotalBill: document.getElementById('wasaTotalBill').value,
+        waterShareFinal: document.getElementById('waterShareFinal').value,
+        gasTotalBill: document.getElementById('gasTotalBill').value,
+        gasShareFinal: document.getElementById('gasShareFinal').value,
+        baseRent: document.getElementById('baseRent').value,
+        internetCharge: document.getElementById('internetCharge').value,
+        motorMaintenanceCharge: document.getElementById('motorMaintenanceCharge').value,
+        deductionName: document.getElementById('deductionName').value,
+        deductionAmount: document.getElementById('deductionAmount').value,
         subtotal: subtotal,
         advance: advance,
         grandTotal: grandTotal,
+        photos: photosCloudIndex[monthCode] || {},
         savedAt: new Date().toLocaleString('en-GB')
       };
 
-      const existIdx = savedBills.findIndex(b => b.month.toLowerCase() === monthStr.toLowerCase());
+      const existIdx = savedBills.findIndex(b => (b.month || '').toLowerCase() === monthStr.toLowerCase());
       if (existIdx >= 0) {
         savedBills[existIdx] = billData;
       } else {
@@ -1889,6 +2524,7 @@
       }
 
       localStorage.setItem('saved_rental_bills_archive', JSON.stringify(savedBills));
+      localStorage.removeItem(`monthly_draft_v2_${monthCode}`);
 
       // Local API call
       fetch('/api/save-bill', {
@@ -1896,6 +2532,21 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(billData)
       }).catch(e => console.log('Offline/Static hosting mode used'));
+
+      // اگر کوئی مقامی تصویر کلاؤڈ پر سنک نہ ہوئی ہو تو بل کے ساتھ اسے بھی کلاؤڈ پر بھیجیں
+      Object.keys(PHOTO_SLOTS).forEach(async (pKey) => {
+        const entry = photosCloudIndex[monthCode] && photosCloudIndex[monthCode][pKey];
+        if (entry && entry.synced === false) {
+          const localRec = await getPhotoFromIDB(monthCode, pKey);
+          if (localRec && localRec.dataUrl) {
+            const ok = await syncPhotoToGitHubCloud(monthCode, pKey, localRec.dataUrl, localRec.updatedAt || Date.now());
+            if (ok && photosCloudIndex[monthCode] && photosCloudIndex[monthCode][pKey]) {
+              photosCloudIndex[monthCode][pKey].synced = true;
+              localStorage.setItem('rental_photos_cloud_index_v1', JSON.stringify(photosCloudIndex));
+            }
+          }
+        }
+      });
 
       // 100% خودکار کلاؤڈ سنک
       syncBillsToGitHubCloud(savedBills);
@@ -1923,9 +2574,14 @@
         const tr = document.createElement('tr');
         tr.className = "hover:bg-slate-50 transition border-b border-slate-100";
         tr.innerHTML = `
-          <td class="py-3 px-3 font-black text-slate-900">${b.month}</td>
+          <td class="py-3 px-3 font-black text-slate-900">
+            <button type="button" onclick="jumpToMonth('${b.month}')" class="text-emerald-800 hover:underline font-black flex items-center gap-1" title="اس مہینے کا مکمل بل دیکھیں">
+              <span>${b.month}</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </button>
+          </td>
           <td class="py-3 px-3 font-bold text-slate-700">${b.tenant}</td>
-          <td class="py-3 px-3 text-center font-mono text-slate-600">${b.prevReading} - ${b.currReading}</td>
+          <td class="py-3 px-3 text-center font-mono text-slate-600">${b.prevReading || '-'} - ${b.currReading || '-'}</td>
           <td class="py-3 px-3 text-center font-mono font-bold text-amber-800">${b.units} U @ ${b.rate}</td>
           <td class="py-3 px-3 font-mono font-bold text-slate-900">Rs. ${b.subtotal}</td>
           <td class="py-3 px-3 font-mono font-bold text-rose-700">- Rs. ${parseFloat(b.advance || 0).toLocaleString()}</td>
@@ -2073,9 +2729,9 @@
       });
 
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=4')
+        navigator.serviceWorker.register('./sw.js?v=5')
           .then(reg => {
-            console.log('[PWA] ServiceWorker registered v4:', reg.scope);
+            console.log('[PWA] ServiceWorker registered v5:', reg.scope);
             reg.update();
           })
           .catch(err => console.log('[PWA] ServiceWorker registration failed:', err));
@@ -2086,7 +2742,7 @@
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'rental-billing-cache-v4') {
+          if (k !== 'rental-billing-cache-v5') {
             caches.delete(k);
           }
         });
@@ -2154,6 +2810,7 @@
         },
         readings: meterHistory,
         bills: savedBills,
+        photos: photosCloudIndex,
         archivedLedgers: archivedLedgers
       };
 
@@ -2166,56 +2823,67 @@
       dlAnchor.remove();
     }
 
-    // ابتدائی لوڈ (ہر دفعہ ایپ آن ہونے پر لاگ آؤٹ اور لاگ ان ونڈو لازماً کھلے گی)
+    async function fetchJsonWithFallback(cloudUrl, localUrl) {
+      try {
+        const res = await fetch(cloudUrl, { cache: 'no-store' });
+        if (res.ok) return await res.json();
+      } catch (e) {}
+      try {
+        const resLocal = await fetch(localUrl, { cache: 'no-store' });
+        if (resLocal.ok) return await resLocal.json();
+      } catch (e) {}
+      return null;
+    }
+
+    // ابتدائی لوڈ (خودکار موجودہ مہینہ + کلاؤڈ ڈیٹا و تصاویر لوڈنگ + سیکیورٹی لاک)
     window.addEventListener('DOMContentLoaded', () => {
       loadSavedReferenceNumbers();
+      setSelectorToCurrentMonth();
       applyRole('logged_out');
       promptLogin('admin');
       onMonthOrYearChanged();
-      calculateAll();
 
-      // خودکار کلاؤڈ ڈیٹا لوڈنگ (گٹ ہب کلاؤڈ سے تازہ ترین بلز)
-      const cloudBillsUrl = `https://raw.githubusercontent.com/waqasrasool11-8061/rental-submeter-billing/main/data/bills.json?t=${Date.now()}`;
-      const cloudReadingsUrl = `https://raw.githubusercontent.com/waqasrasool11-8061/rental-submeter-billing/main/data/readings.json?t=${Date.now()}`;
+      const ts = Date.now();
+      const cloudBase = 'https://raw.githubusercontent.com/waqasrasool11-8061/rental-submeter-billing/main/data';
 
-      fetch(cloudBillsUrl)
-        .then(r => r.json())
+      fetchJsonWithFallback(`${cloudBase}/bills.json?t=${ts}`, `./data/bills.json?t=${ts}`)
         .then(data => {
           if (Array.isArray(data) && data.length > 0) {
             savedBills = data;
             localStorage.setItem('saved_rental_bills_archive', JSON.stringify(data));
             renderSavedBillsTable();
+            onMonthOrYearChanged();
           }
-        })
-        .catch(e => {
-          fetch('./data/bills.json').then(r => r.json()).then(data => {
-            if (Array.isArray(data) && data.length > 0) {
-              savedBills = data;
-              localStorage.setItem('saved_rental_bills_archive', JSON.stringify(data));
-              renderSavedBillsTable();
-            }
-          }).catch(err => console.log('Offline default used'));
         });
 
-      fetch(cloudReadingsUrl)
-        .then(r => r.json())
+      fetchJsonWithFallback(`${cloudBase}/readings.json?t=${ts}`, `./data/readings.json?t=${ts}`)
         .then(data => {
           if (Array.isArray(data) && data.length > 0) {
             meterHistory = data;
             localStorage.setItem('submeter_reading_history_v4', JSON.stringify(data));
-            syncSubmeterWithCurrentMonth();
-            calculateAll();
+            onMonthOrYearChanged();
           }
-        })
-        .catch(e => {
-          fetch('./data/readings.json').then(r => r.json()).then(data => {
-            if (Array.isArray(data) && data.length > 0) {
-              meterHistory = data;
-              localStorage.setItem('submeter_reading_history_v4', JSON.stringify(data));
-              syncSubmeterWithCurrentMonth();
-              calculateAll();
-            }
-          }).catch(err => console.log('Offline default used'));
+        });
+
+      fetchJsonWithFallback(`${cloudBase}/photos.json?t=${ts}`, `./data/photos.json?t=${ts}`)
+        .then(data => {
+          if (data && typeof data === 'object' && !Array.isArray(data)) {
+            // کلاؤڈ اور مقامی تصاویر کا تازہ ترین ریکارڈ یکجا کریں
+            const merged = Object.assign({}, photosCloudIndex);
+            Object.keys(data).forEach(mCode => {
+              if (!merged[mCode]) merged[mCode] = {};
+              Object.keys(data[mCode] || {}).forEach(pKey => {
+                const cloudItem = data[mCode][pKey];
+                const localItem = merged[mCode][pKey];
+                if (!localItem || (cloudItem.updatedAt || 0) >= (localItem.updatedAt || 0)) {
+                  merged[mCode][pKey] = cloudItem;
+                }
+              });
+            });
+            photosCloudIndex = merged;
+            localStorage.setItem('rental_photos_cloud_index_v1', JSON.stringify(photosCloudIndex));
+            loadMonthPhotos(getSelectedMonthCode());
+          }
         });
     });
   </script>
