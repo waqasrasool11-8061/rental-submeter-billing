@@ -4,6 +4,10 @@
     "m1BillPhoto": {
       "path": "data/photos/Nov-26/m1BillPhoto.jpg",
       "updatedAt": 1798191173812
+    },
+    "m2BillPhoto": {
+      "path": "data/photos/Nov-26/m2BillPhoto.jpg",
+      "updatedAt": 1798191227621
     }
   }
 }
