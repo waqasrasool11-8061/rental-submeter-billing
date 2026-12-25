@@ -12,6 +12,10 @@
     "submeterPhoto": {
       "path": "data/photos/Nov-26/submeterPhoto.jpg",
       "updatedAt": 1798191406978
+    },
+    "gasBillPhoto": {
+      "path": "data/photos/Nov-26/gasBillPhoto.jpg",
+      "updatedAt": 1798191439516
     }
   }
 }
