@@ -8,6 +8,10 @@
     "m2BillPhoto": {
       "path": "data/photos/Nov-26/m2BillPhoto.jpg",
       "updatedAt": 1798191227621
+    },
+    "submeterPhoto": {
+      "path": "data/photos/Nov-26/submeterPhoto.jpg",
+      "updatedAt": 1798191406978
     }
   }
 }
