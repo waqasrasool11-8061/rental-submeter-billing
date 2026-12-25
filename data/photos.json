@@ -16,6 +16,10 @@
     "gasBillPhoto": {
       "path": "data/photos/Nov-26/gasBillPhoto.jpg",
       "updatedAt": 1798191439516
+    },
+    "wasaBillPhoto": {
+      "path": "data/photos/Nov-26/wasaBillPhoto.jpg",
+      "updatedAt": 1798191443660
     }
   }
 }
