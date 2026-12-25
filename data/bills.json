@@ -1,5 +1,55 @@
 [
   {
+    "id": 1798191537108,
+    "month": "November 2026",
+    "tenant": "احسان اللہ",
+    "m1Ref": "18143170401500",
+    "m2Ref": "18143170401550",
+    "m1Units": "194",
+    "m1Bill": "4496",
+    "m2Units": "152",
+    "m2Bill": "3638",
+    "prevReading": "2150",
+    "currReading": "2171",
+    "units": "21",
+    "rate": "23.51",
+    "wasaTotalBill": "1041",
+    "waterShareFinal": "347",
+    "gasTotalBill": "1250",
+    "gasShareFinal": "417",
+    "baseRent": "9000",
+    "internetCharge": "1500",
+    "motorMaintenanceCharge": "300",
+    "deductionName": "",
+    "deductionAmount": "",
+    "subtotal": "12,058",
+    "advance": "10000",
+    "grandTotal": "2,058",
+    "photos": {
+      "m1BillPhoto": {
+        "path": "data/photos/Nov-26/m1BillPhoto.jpg",
+        "updatedAt": 1798191173812
+      },
+      "m2BillPhoto": {
+        "path": "data/photos/Nov-26/m2BillPhoto.jpg",
+        "updatedAt": 1798191227621
+      },
+      "submeterPhoto": {
+        "path": "data/photos/Nov-26/submeterPhoto.jpg",
+        "updatedAt": 1798191406978
+      },
+      "gasBillPhoto": {
+        "path": "data/photos/Nov-26/gasBillPhoto.jpg",
+        "updatedAt": 1798191439516
+      },
+      "wasaBillPhoto": {
+        "path": "data/photos/Nov-26/wasaBillPhoto.jpg",
+        "updatedAt": 1798191443660
+      }
+    },
+    "savedAt": "25/12/2026, 14:38:57"
+  },
+  {
     "id": 1796845221934,
     "month": "October 2026",
     "tenant": "احسان اللہ",
